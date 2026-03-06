@@ -1,8 +1,11 @@
 package loggylog
 
 import (
+	"strings"
+
 	"github.com/onlineproducthouse/alchemypdf.api.httputils/httperrorutil"
 	"github.com/rs/zerolog"
+	"github.com/rs/zerolog/log"
 )
 
 const NONE string = "None"
@@ -53,5 +56,41 @@ func New(level string, httpstatuscode int) LoggyLog {
 	return LoggyLog{
 		level:          getLogLevelMap()[level],
 		httpstatuscode: httpstatuscode,
+	}
+}
+
+func (logger LoggyLog) Panic(msg string) {
+	if logger.level >= getLogLevelMap()[PANIC] {
+		log.Panic().Msg(msg)
+	}
+}
+
+func (logger LoggyLog) Fatal(msg string) {
+	if logger.level >= getLogLevelMap()[FATAL] {
+		log.Fatal().Msg(msg)
+	}
+}
+
+func (logger LoggyLog) Error(err error) {
+	if logger.level >= getLogLevelMap()[ERROR] {
+		log.Err(err)
+	}
+}
+
+func (logger LoggyLog) Debug(msg string) {
+	if logger.level >= getLogLevelMap()[DEBUG] {
+		log.Debug().Msg(msg)
+	}
+}
+
+func (logger LoggyLog) Warn(msg string) {
+	if logger.level >= getLogLevelMap()[WARN] {
+		log.Warn().Msg(msg)
+	}
+}
+
+func (logger LoggyLog) Info(msg string) {
+	if logger.level >= getLogLevelMap()[INFO] {
+		log.Info().Msg(msg)
 	}
 }
