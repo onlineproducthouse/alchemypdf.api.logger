@@ -94,3 +94,14 @@ func (logger LoggyLog) Info(msg string) {
 		log.Info().Msg(msg)
 	}
 }
+
+func (logger LoggyLog) AppError(err httperrorutil.IAppError) {
+	if logger.level >= getLogLevelMap()[ERROR] && logger.httpstatuscode <= err.StatusCode() {
+		log.Error().
+			Str("kind", err.Kind()).
+			Int("httpStatusCode", err.StatusCode()).
+			// Str("innerMessage", err.Trace().InnerMessage).
+			Str("trace", strings.Join(err.Trace().Ops, ", ")).
+			Msg(err.Error())
+	}
+}
