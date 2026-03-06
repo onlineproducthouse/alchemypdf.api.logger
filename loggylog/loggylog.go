@@ -105,3 +105,24 @@ func (logger LoggyLog) AppError(err httperrorutil.IAppError) {
 			Msg(err.Error())
 	}
 }
+
+func (logger LoggyLog) HTTPRequest(method, url, requestID string) {
+	if logger.level >= getLogLevelMap()[INFO] {
+		log.Info().
+			Str("method", method).
+			Str("url", url).
+			Str("requestId", requestID).
+			Msg("starting API request")
+	}
+}
+
+func (logger LoggyLog) HTTPResponse(status int, method, url, requestID string) {
+	if logger.level >= getLogLevelMap()[INFO] {
+		log.Info().
+			Int("status", status).
+			Str("method", method).
+			Str("url", url).
+			Str("requestId", requestID).
+			Msg("completed API request")
+	}
+}
